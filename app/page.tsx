@@ -28,8 +28,49 @@ const services = [
   },
 ];
 
+function WhatsAppFloat() {
+  return (
+    <a
+      href={WHATSAPP_LINK}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with WEBNEX on WhatsApp"
+      className="fixed bottom-6 right-6 z-[100] flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.4)] transition duration-300 hover:scale-110 hover:bg-[#20bd5a]"
+    >
+      <svg
+        viewBox="0 0 32 32"
+        className="h-9 w-9"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M16 .5A15.5 15.5 0 0 0 2.7 24l-2 7.3 7.5-2A15.5 15.5 0 1 0 16 .5Zm0 28.2c-2.3 0-4.5-.6-6.4-1.8l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.7 12.7 0 1 1 16 28.7Zm7-9.5c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1-2.2-1.1-3.7-2-5.2-4.5-.4-.7.4-.7 1.1-2.1.1-.3 0-.6-.1-.8-.1-.2-.8-2-.1-2.3-.2-.4-.4-.4-.7-.4h-.7c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.3 3.3 1.5 3.5c.2.2 2.5 3.8 6 5.3 2.2 1 3.1 1.1 4.2.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.7-.5Z" />
+      </svg>
+    </a>
+  );
+}
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  function handleEnquiry(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    const message = `Hi WEBNEX! I want to enquire about a website.
+
+Name: ${data.get("name")}
+Business Name: ${data.get("business")}
+Phone: ${data.get("phone")}
+Website Type: ${data.get("type")}
+Project Details: ${data.get("details")}`;
+
+    const whatsappUrl = `https://wa.me/917989089701?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    form.reset();
+  }
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#070710] text-white">
@@ -41,9 +82,13 @@ export default function Home() {
           <a
             href="#home"
             onClick={() => setMenuOpen(false)}
-            className="text-2xl font-bold tracking-[0.25em]"
+            className="flex items-center"
           >
-            WEB<span className="text-blue-400">NEX</span>
+            <img
+              src="/webnex-logo.png"
+              alt="WEBNEX Logo"
+              className="h-12 w-auto max-w-[180px] object-contain"
+            />
           </a>
 
           {/* DESKTOP MENU */}
@@ -72,7 +117,7 @@ export default function Home() {
               Let's Talk ↗
             </a>
 
-            {/* MOBILE HAMBURGER BUTTON */}
+            {/* MOBILE HAMBURGER */}
             <button
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
@@ -98,41 +143,21 @@ export default function Home() {
             </button>
           </div>
 
-          {/* MOBILE DROPDOWN MENU */}
+          {/* MOBILE MENU */}
           {menuOpen && (
             <div className="absolute left-0 top-full flex w-full flex-col gap-6 border-b border-white/10 bg-[#0b0b18] px-6 py-8 text-gray-300 shadow-2xl md:hidden">
-              <a
-                href="#home"
-                onClick={() => setMenuOpen(false)}
-                className="transition hover:text-blue-400"
-              >
+              <a href="#home" onClick={() => setMenuOpen(false)}>
                 Home
               </a>
-
-              <a
-                href="#about"
-                onClick={() => setMenuOpen(false)}
-                className="transition hover:text-blue-400"
-              >
+              <a href="#about" onClick={() => setMenuOpen(false)}>
                 About
               </a>
-
-              <a
-                href="#services"
-                onClick={() => setMenuOpen(false)}
-                className="transition hover:text-blue-400"
-              >
+              <a href="#services" onClick={() => setMenuOpen(false)}>
                 Services
               </a>
-
-              <a
-                href="#work"
-                onClick={() => setMenuOpen(false)}
-                className="transition hover:text-blue-400"
-              >
+              <a href="#work" onClick={() => setMenuOpen(false)}>
                 Our Work
               </a>
-
               <a
                 href={WHATSAPP_LINK}
                 target="_blank"
@@ -176,7 +201,6 @@ export default function Home() {
             >
               Explore Our Work ↗
             </a>
-
             <a
               href="#services"
               className="rounded-full border border-white/20 px-8 py-4 transition hover:border-blue-400"
@@ -247,11 +271,9 @@ export default function Home() {
                 className="rounded-2xl border border-white/10 bg-[#10101b]/80 p-8 transition duration-300 hover:-translate-y-2 hover:border-blue-400/70"
               >
                 <p className="text-blue-400">{service.number}</p>
-
                 <h3 className="mt-12 text-2xl font-semibold">
                   {service.title}
                 </h3>
-
                 <p className="mt-5 leading-7 text-gray-400">
                   {service.description}
                 </p>
@@ -270,59 +292,170 @@ export default function Home() {
             Made to stand out.
           </h2>
 
-          <div className="mt-12 rounded-3xl border border-white/10 bg-gradient-to-br from-blue-950/50 to-purple-950/40 p-8 md:p-16">
-            <p className="text-sm tracking-widest text-blue-300">
-              PROJECT 001
-            </p>
+          <p className="mt-5 max-w-2xl leading-7 text-gray-400">
+            Explore our website concepts, built to showcase creative
+            design and modern digital experiences.
+          </p>
 
-            <h3 className="mt-6 text-5xl font-bold md:text-7xl">
-              THE NOIR
-            </h3>
+          <div className="mt-12 grid gap-8 md:grid-cols-2">
+            {/* THE NOIR */}
+            <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#10101b] transition duration-300 hover:-translate-y-2 hover:border-blue-400/50">
+              <div className="relative h-64 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=85"
+                  alt="Premium restaurant interior concept"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-700 hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <span className="absolute bottom-5 left-6 text-sm tracking-widest text-blue-300">
+                  PROJECT 001 · RESTAURANT DEMO
+                </span>
+              </div>
 
-            <p className="mt-6 max-w-xl leading-8 text-gray-300">
-              A premium restaurant website concept created by WEBNEX,
-              combining elegant design with a modern digital experience.
-            </p>
+              <div className="p-8">
+                <h3 className="text-4xl font-bold md:text-5xl">
+                  THE NOIR
+                </h3>
+                <p className="mt-5 leading-8 text-gray-400">
+                  A premium restaurant website concept created by WEBNEX,
+                  combining elegant design with a modern digital experience.
+                </p>
+                <a
+                  href="https://webnex-restaurant-demo.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-block rounded-full border border-blue-300 px-8 py-4 transition hover:bg-blue-400 hover:text-black"
+                >
+                  View Live Project ↗
+                </a>
+              </div>
+            </div>
 
-            <a
-              href="https://webnex-restaurant-demo.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-9 inline-block rounded-full border border-blue-300 px-8 py-4 transition hover:bg-blue-400 hover:text-black"
-            >
-              View Live Project ↗
-            </a>
+            {/* IRONVAULT */}
+            <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#10101b] transition duration-300 hover:-translate-y-2 hover:border-orange-400/50">
+              <div className="relative h-64 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=85"
+                  alt="Modern gym and fitness equipment concept"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-700 hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <span className="absolute bottom-5 left-6 text-sm tracking-widest text-orange-300">
+                  PROJECT 002 · FITNESS DEMO
+                </span>
+              </div>
+
+              <div className="p-8">
+                <h3 className="text-4xl font-bold md:text-5xl">
+                  IRONVAULT
+                </h3>
+                <p className="mt-5 leading-8 text-gray-400">
+                  A bold fitness website concept featuring modern gym
+                  branding, training programs and membership plans.
+                </p>
+                <a
+                  href="https://webnex-gym-demo.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-block rounded-full border border-orange-300 px-8 py-4 transition hover:bg-orange-400 hover:text-black"
+                >
+                  View Live Project ↗
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* CONTACT */}
-        <section
-          id="contact"
-          className="px-6 py-28 text-center md:px-20"
-        >
-          <p className="text-sm tracking-[0.3em] text-blue-400">
-            LET'S WORK TOGETHER
-          </p>
+        {/* CONTACT + ENQUIRY FORM */}
+        <section id="contact" className="px-6 py-28 md:px-20">
+          <div className="mx-auto grid max-w-6xl gap-14 md:grid-cols-2">
+            <div>
+              <p className="text-sm tracking-[0.3em] text-blue-400">
+                LET'S WORK TOGETHER
+              </p>
 
-          <h2 className="mx-auto mt-6 max-w-4xl text-5xl font-bold md:text-7xl">
-            Have an idea?
-            <span className="block text-blue-400">
-              Let's build it.
-            </span>
-          </h2>
+              <h2 className="mt-6 text-5xl font-bold md:text-7xl">
+                Have an idea?
+                <span className="block text-blue-400">
+                  Let's build it.
+                </span>
+              </h2>
 
-          <p className="mx-auto mt-7 max-w-xl text-gray-400">
-            Let's turn your vision into a powerful digital experience.
-          </p>
+              <p className="mt-7 max-w-xl leading-8 text-gray-400">
+                Tell us about your project. WEBNEX will help turn
+                your vision into a powerful digital experience.
+              </p>
 
-          <a
-            href={WHATSAPP_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-10 inline-block rounded-full bg-blue-500 px-9 py-4 font-semibold transition hover:scale-105 hover:bg-blue-400"
-          >
-            Get in Touch on WhatsApp ↗
-          </a>
+              <div className="mt-10 space-y-4 text-gray-300">
+                <p>✦ Modern Website Development</p>
+                <p>✦ Creative Business Websites</p>
+                <p>✦ Responsive Digital Experiences</p>
+              </div>
+            </div>
+
+            <form
+              onSubmit={handleEnquiry}
+              className="space-y-5 rounded-3xl border border-white/10 bg-[#10101b] p-7 md:p-9"
+            >
+              <h3 className="text-2xl font-bold">
+                Send an Enquiry
+              </h3>
+
+              <input
+                name="name"
+                required
+                placeholder="Your Full Name"
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-5 py-4 text-white outline-none placeholder:text-gray-500 focus:border-blue-400"
+              />
+
+              <input
+                name="business"
+                placeholder="Business Name"
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-5 py-4 text-white outline-none placeholder:text-gray-500 focus:border-blue-400"
+              />
+
+              <input
+                name="phone"
+                type="tel"
+                required
+                placeholder="Phone Number"
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-5 py-4 text-white outline-none placeholder:text-gray-500 focus:border-blue-400"
+              />
+
+              <select
+                name="type"
+                required
+                defaultValue=""
+                className="w-full rounded-xl border border-white/10 bg-[#171725] px-5 py-4 text-white outline-none focus:border-blue-400"
+              >
+                <option value="" disabled>
+                  Select Website Type
+                </option>
+                <option>Business Website</option>
+                <option>Restaurant Website</option>
+                <option>E-commerce Website</option>
+                <option>Portfolio Website</option>
+                <option>Other</option>
+              </select>
+
+              <textarea
+                name="details"
+                required
+                rows={4}
+                placeholder="Tell us about your project..."
+                className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-5 py-4 text-white outline-none placeholder:text-gray-500 focus:border-blue-400"
+              />
+
+              <button
+                type="submit"
+                className="w-full rounded-full bg-blue-500 px-8 py-4 font-semibold transition hover:bg-blue-400 hover:scale-[1.02]"
+              >
+                Send Enquiry on WhatsApp ↗
+              </button>
+            </form>
+          </div>
         </section>
 
         {/* FOOTER */}
@@ -331,6 +464,9 @@ export default function Home() {
           <p>Designed to build what's next.</p>
         </footer>
       </div>
+
+      {/* FLOATING WHATSAPP BUTTON */}
+      <WhatsAppFloat />
     </main>
   );
 }
