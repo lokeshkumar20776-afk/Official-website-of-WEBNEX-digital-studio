@@ -5,7 +5,7 @@ import { useState } from "react";
 import CursorBackground from "./CursorBackground";
 
 const WHATSAPP_LINK =
-  "https://wa.me/917989089701?text=Hi%20WEBNEX!%20I%20am%20interested%20in%20your%20website%20development%20services.";
+  "https://wa.me/917989089701?text=Hi%20BLAZBITE!%20I%20am%20interested%20in%20your%20website%20development%20services.";
 
 const services = [
   {
@@ -34,7 +34,7 @@ function WhatsAppFloat() {
       href={WHATSAPP_LINK}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with WEBNEX on WhatsApp"
+      aria-label="Chat with BLAZBITE on WhatsApp"
       className="fixed bottom-6 right-6 z-[100] flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.4)] transition duration-300 hover:scale-110 hover:bg-[#20bd5a]"
     >
       <svg
@@ -58,7 +58,7 @@ export default function Home() {
     const form = e.currentTarget;
     const data = new FormData(form);
 
-    const message = `Hi WEBNEX! I want to enquire about a website.
+    const message = `Hi BLAZBITE! I want to enquire about a website.
 
 Name: ${data.get("name")}
 Business Name: ${data.get("business")}
@@ -73,7 +73,7 @@ Project Details: ${data.get("details")}`;
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#070710] text-white">
+    <main className="relative isolate min-h-screen overflow-hidden bg-[#070710] text-white">
       <CursorBackground />
 
       <div className="relative z-10">
@@ -85,9 +85,9 @@ Project Details: ${data.get("details")}`;
             className="flex items-center"
           >
             <img
-              src="/webnex-logo.png"
-              alt="WEBNEX Logo"
-              className="h-12 w-auto max-w-[180px] object-contain"
+              src="/blazbite-logo.png"
+              alt="BLAZBITE Logo"
+              className="h-16 w-auto object-contain scale-[1.5]"
             />
           </a>
 
@@ -190,7 +190,7 @@ Project Details: ${data.get("details")}`;
 
           <p className="mt-8 max-w-xl text-lg leading-8 text-gray-400">
             We transform ideas into powerful digital experiences.
-            WEBNEX builds modern websites for the next generation
+            BLAZBITE builds modern websites for the next generation
             of businesses.
           </p>
 
@@ -216,7 +216,7 @@ Project Details: ${data.get("details")}`;
           className="border-y border-white/10 bg-white/[0.02] px-6 py-24 md:px-20"
         >
           <p className="text-sm tracking-[0.3em] text-blue-400">
-            ABOUT WEBNEX
+            ABOUT BLAZBITE
           </p>
 
           <h2 className="mt-6 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
@@ -224,7 +224,7 @@ Project Details: ${data.get("details")}`;
           </h2>
 
           <p className="mt-8 max-w-2xl text-lg leading-8 text-gray-400">
-            WEBNEX is a digital web development brand focused on
+            BLAZBITE is a digital web development brand focused on
             creating modern, responsive and creative websites.
             We turn ideas into digital experiences that help
             businesses move forward.
@@ -318,7 +318,7 @@ Project Details: ${data.get("details")}`;
                   THE NOIR
                 </h3>
                 <p className="mt-5 leading-8 text-gray-400">
-                  A premium restaurant website concept created by WEBNEX,
+                  A premium restaurant website concept created by BLAZBITE,
                   combining elegant design with a modern digital experience.
                 </p>
                 <a
@@ -384,7 +384,7 @@ Project Details: ${data.get("details")}`;
               </h2>
 
               <p className="mt-7 max-w-xl leading-8 text-gray-400">
-                Tell us about your project. WEBNEX will help turn
+                Tell us about your project. BLAZBITE will help turn
                 your vision into a powerful digital experience.
               </p>
 
@@ -460,7 +460,7 @@ Project Details: ${data.get("details")}`;
 
         {/* FOOTER */}
         <footer className="flex flex-col justify-between gap-4 border-t border-white/10 px-6 py-8 text-sm text-gray-500 md:flex-row md:px-20">
-          <p>© 2026 WEBNEX. All rights reserved.</p>
+          <p>© 2026 BLAZBITE. All rights reserved.</p>
           <p>Designed to build what's next.</p>
         </footer>
       </div>
