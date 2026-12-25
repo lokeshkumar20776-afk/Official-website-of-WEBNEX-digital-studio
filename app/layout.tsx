@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "WEBNEX | Digital Innovation Studio",
-  description:
-    "WEBNEX creates modern, responsive and creative websites for businesses.",
+ title: "BLAZBITE | Your Vision. Our Creation.",
+description:
+  "BLAZBITE creates modern, responsive and creative websites for businesses.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

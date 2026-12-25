@@ -177,7 +177,7 @@ Project Details: ${data.get("details")}`;
           className="flex min-h-[85vh] flex-col justify-center px-6 py-24 md:px-20"
         >
           <p className="mb-7 text-sm tracking-[0.4em] text-blue-400">
-            DIGITAL INNOVATION STUDIO
+            YOUR VISION. OUR CREATION.
           </p>
 
           <h1 className="max-w-6xl text-5xl font-bold leading-tight md:text-8xl">
